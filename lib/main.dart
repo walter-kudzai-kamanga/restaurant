@@ -1,6 +1,7 @@
 import 'package:arc_sidebar/arc_sidebar.dart';
 import 'package:arc_sidebar/components/sidebar_item.dart';
 import 'package:flutter/material.dart';
+import 'package:grabneat/auth/login.dart';
 
 void main() {
   runApp(const MyApp());
@@ -20,12 +21,13 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         useMaterial3: true,
       ),
-      home: const sidebar(),
+      //  home: const sidebar(),
+      home: RoleSelectionScreen(),
     );
   }
 }
-//arc_sidebar
 
+//side bar
 class sidebar extends StatefulWidget {
   const sidebar({super.key});
 
@@ -62,38 +64,103 @@ class _sidebarState extends State<sidebar> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SizedBox(height: 50),
-                  Icon(Icons.flutter_dash, size: 100, color: Colors.blueAccent),
+                  Image.asset(
+                    'assets/images/logo.png',
+                    width: 100,
+                    height: 100,
+                  ),
                 ],
               ),
             ),
+
             body: [
               SideBarItem(
                 icon: Icons.play_arrow_outlined,
-                title: 'Exhibition Screen',
+                title: 'Dashboard',
                 onTap: () => onIconPressed(0),
               ),
               SideBarItem(
-                title: 'Popular Screen',
+                title: 'Point of Sale',
                 icon: Icons.movie_outlined,
                 onTap: () => onIconPressed(1),
               ),
               SideBarItem(
-                title: 'Briefly Screen',
+                title: 'Transactions',
+                icon: Icons.card_giftcard,
+                onTap: () => onIconPressed(2),
+              ),
+              SideBarItem(
+                title: 'Analytics',
+                icon: Icons.card_giftcard,
+                onTap: () => onIconPressed(2),
+              ),
+              SideBarItem(
+                title: 'Inventory',
+                icon: Icons.card_giftcard,
+                onTap: () => onIconPressed(2),
+              ),
+              SideBarItem(
+                title: 'Production',
+                icon: Icons.card_giftcard,
+                onTap: () => onIconPressed(2),
+              ),
+              SideBarItem(
+                title: 'Transfers',
+                icon: Icons.card_giftcard,
+                onTap: () => onIconPressed(2),
+              ),
+              SideBarItem(
+                title: 'Branches',
+                icon: Icons.card_giftcard,
+                onTap: () => onIconPressed(2),
+              ),
+
+              SideBarItem(
+                title: 'Finance',
+                icon: Icons.card_giftcard,
+                onTap: () => onIconPressed(2),
+              ),
+              SideBarItem(
+                title: 'Users',
+                icon: Icons.card_giftcard,
+                onTap: () => onIconPressed(2),
+              ),
+              SideBarItem(
+                title: 'Transaction Logs',
+                icon: Icons.card_giftcard,
+                onTap: () => onIconPressed(2),
+              ),
+              SideBarItem(
+                title: 'settings',
                 icon: Icons.card_giftcard,
                 onTap: () => onIconPressed(2),
               ),
             ],
+
             footer: Column(
               children: [
                 ListTile(
                   title: Text(
-                    "Dark Mode",
+                    "",
                     style: TextStyle(fontWeight: FontWeight.w300, fontSize: 17),
                   ),
-                  leading: Icon(Icons.lightbulb_outline, size: 30),
-                  trailing: Switch.adaptive(
-                    value: false,
-                    onChanged: (value) {},
+
+                  //   leading: Icon(Icons.lightbulb_outline, size: 30),
+                ),
+                const SizedBox(height: 20),
+                TextButton(
+                  onPressed: () {},
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.logout, color: Colors.red, size: 20),
+                      const SizedBox(width: 6),
+                      const Text(
+                        'Log out',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.red, fontSize: 15),
+                      ),
+                    ],
                   ),
                 ),
               ],

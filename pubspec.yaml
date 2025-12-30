@@ -9,6 +9,11 @@ version: 1.0.0+1
 environment:
   sdk: ^3.8.1
 
+flutter_native_splash:
+  color: "#ffffff"        
+  image: assets/images/logo.png  
+  android: true
+  ios: true
 
 dependencies:
   flutter:
@@ -17,6 +22,7 @@ dependencies:
 
   cupertino_icons: ^1.0.8
   arc_sidebar: ^0.0.4
+  flutter_native_splash: ^2.4.7
 
 dev_dependencies:
   flutter_test:
@@ -30,7 +36,10 @@ flutter:
 
 
   uses-material-design: true
-
+  assets:
+    - assets/images/
+    
+    
   fonts:
     - family: Segoe UI
       fonts:
