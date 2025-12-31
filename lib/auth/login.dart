@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:grabneat/main.dart';
 
 class RoleSelectionScreen extends StatelessWidget {
   final List<Map<String, String>> users = [
@@ -71,7 +72,12 @@ class RoleSelectionScreen extends StatelessWidget {
                     final user = users[index];
 
                     return GestureDetector(
-                      onTap: () {},
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => sidebar()),
+                        );
+                      },
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(16),
