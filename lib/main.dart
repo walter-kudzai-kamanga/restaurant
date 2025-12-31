@@ -3,6 +3,7 @@ import 'package:arc_sidebar/components/sidebar_item.dart';
 import 'package:flutter/material.dart';
 import 'package:grabneat/auth/login.dart';
 import 'package:dialogs/dialogs.dart';
+import 'package:grabneat/screens/main%20screens/inventory.dart';
 
 void main() {
   runApp(const MyApp());
@@ -65,8 +66,17 @@ class _sidebarState extends State<sidebar> {
     Container(color: Colors.white, width: 500, height: 1000),
     Container(color: Colors.white, width: 500, height: 1000),
     Container(color: Colors.white, width: 500, height: 1000),
+    Inventory(),
+    Container(color: Colors.white, width: 500, height: 1000),
+    Container(color: Colors.white, width: 500, height: 1000),
+    Container(color: Colors.white, width: 500, height: 1000),
+    Container(color: Colors.white, width: 500, height: 1000),
+    Container(color: Colors.white, width: 500, height: 1000),
+    Container(color: Colors.white, width: 500, height: 1000),
+    Container(color: Colors.white, width: 500, height: 1000),
   ];
-  void onIconPressed(int index) async {
+  void onIconPressed(int index) {
+    if (index < 0 || index >= _currentScreen.length) return;
     if (_currentIndex == index) return;
     setState(() {
       _currentIndex = index;
@@ -170,48 +180,48 @@ class _sidebarState extends State<sidebar> {
               SideBarItem(
                 title: 'Analytics',
                 icon: Icons.show_chart,
-                onTap: () => onIconPressed(2),
+                onTap: () => onIconPressed(3),
               ),
               SideBarItem(
                 title: 'Inventory',
                 icon: Icons.inventory_2_outlined,
-                onTap: () => onIconPressed(2),
+                onTap: () => onIconPressed(4),
               ),
               SideBarItem(
                 title: 'Production',
                 icon: Icons.business_outlined,
-                onTap: () => onIconPressed(2),
+                onTap: () => onIconPressed(5),
               ),
               SideBarItem(
                 title: 'Transfers',
                 icon: Icons.compare_arrows,
-                onTap: () => onIconPressed(2),
+                onTap: () => onIconPressed(6),
               ),
               SideBarItem(
                 title: 'Branches',
                 icon: Icons.location_city_outlined,
-                onTap: () => onIconPressed(2),
+                onTap: () => onIconPressed(7),
               ),
 
               SideBarItem(
                 title: 'Finance',
                 icon: Icons.wallet,
-                onTap: () => onIconPressed(2),
+                onTap: () => onIconPressed(8),
               ),
               SideBarItem(
                 title: 'Users',
                 icon: Icons.people_outline,
-                onTap: () => onIconPressed(2),
+                onTap: () => onIconPressed(9),
               ),
               SideBarItem(
                 title: 'Transaction Logs',
                 icon: Icons.desktop_windows_outlined,
-                onTap: () => onIconPressed(2),
+                onTap: () => onIconPressed(10),
               ),
               SideBarItem(
                 title: 'settings',
                 icon: Icons.settings_outlined,
-                onTap: () => onIconPressed(2),
+                onTap: () => onIconPressed(11),
               ),
             ],
 
